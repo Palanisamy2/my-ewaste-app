@@ -1,153 +1,51 @@
-/* .register-container {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 50px;
-    text-align: center;
+@import './Login.css';
+
+.register-shell {
+  max-width: 1020px;
 }
 
-.container {
-    margin-top: 0px !important;
-    opacity: 0.9;
+.register-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--ew-bg);
+  border: 1px solid var(--ew-border);
+  border-radius: var(--ew-radius-md);
 }
 
-.container:focus-within {
-    background-color: #dde3e1; 
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    opacity: 1;
+.register-avatar-row img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ew-primary);
+  flex-shrink: 0;
 }
 
-.register-btn {
-    width: 100px;
-    margin: 10px auto;
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
-
-.register-background {
-    padding-top: 100px;
-    background: url("../assets/images/recyle-loso-with-green.jpg") no-repeat center center fixed;
-    background-size: cover;
-    height: 100vh;
-}
-    
-*/
-
-/* body, html {
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #f6f9fc, #d9e6f3);
-    height: 100vh;
-  } */
-  
-  .register-background {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: url("../assets/images/recyle-loso-with-green.jpg") no-repeat center center fixed;
-    background-size: cover;
-    animation: fadeIn 1s ease-in;
-  }
-  
-  .register-card {
-    opacity: 0.9 !important;
-    background-color: #d3e9cf;
-    width: 550px;
-    padding: 30px 25px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    transition: all 0.4s ease;
-    text-align: center;
-    animation: slideUp 1.5s ease;
-  
+.register-phone-field .react-tel-input .form-control {
+  width: 100% !important;
+  height: 43px !important;
+  border-radius: var(--ew-radius-md) !important;
+  border: 1px solid var(--ew-border) !important;
+  font-family: inherit !important;
+  font-size: 0.95rem !important;
 }
 
-.register-card:focus-within {
-    background: #fff;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    opacity: 1 !important;
-    transition: all 0.6s ease-in-out;
+.register-phone-field .react-tel-input .flag-dropdown {
+  border-radius: var(--ew-radius-md) 0 0 var(--ew-radius-md) !important;
+  border: 1px solid var(--ew-border) !important;
+  background: #f8fafc !important;
 }
-  
-  .register-card h2 {
-    margin-bottom: 20px;
-    color: #2a2a2a;
-  }
-  
-  input {
-    width: 100%;
-    padding: 10px 12px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 14px;
-    transition: all 0.3s ease;
-  }
-  
-  input:focus {
-    border-color: #7fc9ec;
-    outline: none;
-    box-shadow: 0 0 5px rgba(127, 201, 236, 0.5);
-  }
-  
-  .register-btn {
-    width: 100%;
-    padding: 10px;
 
-    background: #0fa407;
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    font-weight: bold;
-    margin-top: 15px;
-    cursor: pointer;
-    transition: background 0.3s ease;
+@media (max-width: 600px) {
+  .register-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .register-btn:hover {
-    background: #212323;
-  }
-  
-  .profile-img-preview img {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: transform 0.4s ease;
-  }
-  
-  .profile-img-preview img:hover {
-    transform: scale(1.05);
-  }
-  
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-   
-  @keyframes slideUp {
-    from {
-      transform: translateY(50px);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0px);
-      opacity: 1;
-    }
-  }
-  
-  @keyframes fadeInlogin {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  
-  
+}

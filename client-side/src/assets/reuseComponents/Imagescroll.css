@@ -1,68 +1,80 @@
 .image-scroll-container {
-    position: relative;
-    width: 80%;
-    margin: auto;
-    overflow: hidden; /* Hides the horizontal scrollbar */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .scrollContainerStyle {
-    display: flex;
-    overflow-x: hidden; /* Hide horizontal scrollbar */
-    scroll-behavior: smooth;
-    width: 100%;
-    white-space: nowrap;
-  }
-  
-  .imageStyle {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-  
-  /* Left and Right Navigation Icons */
-  .iconStyle {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 2rem;
-    color: white;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 10px;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10;
-  }
-  
-  .leftIcon {
-    left: 10px;
-  }
-  
-  .rightIcon {
-    right: 10px;
-  }
-  
-  /* Dots Navigation */
-  .dotsContainerStyle {
-    position: absolute;
-    bottom: 10px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-  
-  .dotStyle {
-    color: white;
-    font-size: 0.8rem;
-    margin: 0 5px;
-    cursor: pointer;
-  }
-  
-  .activeDotStyle {
-    color: yellow;
-    font-size: 1rem;
-  }
-  
+  position: relative;
+  width: 100%;
+  border-radius: var(--ew-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--ew-shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: #0f172a;
+}
+
+.scrollContainerStyle {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.imageStyle {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.iconStyle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  padding: 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.iconStyle:hover {
+  background: rgba(5, 150, 105, 0.9);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.leftIcon {
+  left: 14px;
+}
+
+.rightIcon {
+  right: 14px;
+}
+
+.dotsContainerStyle {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.dotStyle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.65rem;
+  cursor: pointer;
+  display: block;
+}
+
+.activeDotStyle {
+  color: #34d399;
+  font-size: 0.72rem;
+  display: block;
+}

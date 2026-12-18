@@ -1,58 +1,191 @@
 .fancy-navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0px 20px;
-    background: linear-gradient(90deg, #4CAF50, #2E7D32);
-    color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ew-border);
+}
+
+.fancy-navbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ew-ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--ew-border);
+  color: var(--ew-ink);
+  border-radius: var(--ew-radius-sm);
+  padding: 0.45rem;
+  cursor: pointer;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .nav-link {
-    color: white;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  color: var(--ew-ink-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover {
-    color: #ffd700;
+  color: var(--ew-ink);
+  background: #f1f5f9;
 }
 
-.icon {
-    margin-right: 4px;
+.nav-link.active {
+  color: var(--ew-primary-hover);
+  background: var(--ew-primary-soft);
+}
+
+.nav-link-cta {
+  background: var(--ew-primary);
+  color: #ffffff;
+}
+
+.nav-link-cta:hover,
+.nav-link-cta.active {
+  background: var(--ew-primary-hover);
+  color: #ffffff;
+}
+
+.nav-link-logout {
+  color: var(--ew-danger);
+}
+
+.nav-link-logout:hover {
+  background: var(--ew-danger-soft);
+  color: var(--ew-danger-hover);
 }
 
 .search-bar {
-    display: flex;
-    align-items: center;
-    background-color: white;
-    padding: 0px 10px;
-    height: 40px;
-    border-radius: 20px;
+  display: flex;
+  align-items: center;
+  background-color: #f1f5f9;
+  border: 1px solid transparent;
+  padding: 0 0.8rem;
+  height: 38px;
+  border-radius: 999px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-bar:focus-within {
+  background-color: #ffffff;
+  border-color: var(--ew-primary);
 }
 
 .search-bar input {
-    border: none;
-    outline: none;
-    padding-left: 8px;
-    font-size: 0.9rem;
-    background: transparent;
-    color: black;
+  border: none;
+  outline: none;
+  padding-left: 0.5rem;
+  font-size: 0.875rem;
+  background: transparent;
+  color: var(--ew-ink);
+  width: 150px;
 }
 
 .search-icon {
-    color: black;
+  color: var(--ew-ink-subtle);
+  flex-shrink: 0;
+}
+
+@media (max-width: 880px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-right {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid var(--ew-border);
+    box-shadow: var(--ew-shadow-md);
+    padding: 1rem 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .nav-right.open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-link {
+    border-radius: var(--ew-radius-md);
+    padding: 0.65rem 0.9rem;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
 }

@@ -1,239 +1,213 @@
-// import React from 'react';
-// import ImageScroll from '../assets/reuseComponents/ImageScroll';
-// import '../styles/Home.css'; // Optional: Create a separate CSS file for Home component
-
-// const Home = () => {
-//     return (
-//         <div className="home-container">
-//             <h2>Welcome to E-Waste Management Platform</h2>
-//             <ImageScroll />
-              
-//             <div className='about-ewaste-paragraph'>
-//             <h1>About E-Waste</h1>
-//                 <p>E waste recycling has all sorts of benefits in addition to the protection of human health and the environment. 
-//                 Most of the materials that make up our computers and smartphones are derived from non-renewable minerals; recycling 
-//                 these materials can prevent the supply of consumer goods that become inevitable in our lives from being suspended 
-//                 until substitutions are discovered. Although in certain cases, the non-renewable resources are not necessarily rare, 
-//                 the recycling of non-renewable but common minerals still has economic benefits. </p>
-
-//                 <p>
-//                 For example, the price of lithium, a non-renewable but relatively common mineral that can almost be found everywhere, 
-//                 has been booming. Lithium is widely used in multiple industries but is most known for its importance in the production 
-//                 of rechargeable batteries for electric vehicles. The increased public attention on electric vehicles as a way to 
-//                 decarbonise transportation saw the demand for lithium soar. Yet, the market has failed to keep up with this sudden 
-//                 surge in demand, causing lithium to be in short supply – not scarcity but from the slow pace of extraction and 
-//                 refinement. Recycling lithium-ion batteries will provide an additional supply of lithium to the market, allowing 
-//                 businesses to produce batteries and electric vehicles that are customer-friendly as well as environmental-friendly at 
-//                 a lower price.
-//                 </p>
-//             </div>
-
-//             <div className='about-ewaste-paragraph'>
-//             <h1>How Is E-Waste Recycling Done?</h1>
-//                 <p>E-waste recycling is much more complicated than conventional waste recycling. Typically, the first step of the 
-//                 recycling process is manual sorting. Once e-waste is collected and transported to the recycling facilities, workers 
-//                 sort the e-waste into categories according to their types and models. Then, all electronic devices will be examined, 
-//                 and of which the parts that are still functional will be extracted to be reused; they can either be sold as 
-//                 individual parts or be combined to form a new phone or computer. The e-waste left behind that is not functional 
-//                 will be sent to recycling processing. </p>
-
-//                 <p>
-//                 Here, e-waste is thrown into an enormous machine and is shredded into tiny pieces, but before that, it must first go 
-//                 through a process called de-manufacturing, which refers to the action of disassembling a product into components. 
-//                 This procedure is to remove all the potentially hazardous materials in electronic devices that will destroy the 
-//                 machine or contaminate the environment once disposed into landfills. For example, the toner that can be found in a 
-//                 photocopier is extremely flammable and explosive, and is certainly capable of blowing up the processing equipment if 
-//                 it gets shredded, given that so many things can act as fuel sources, such as plastic. This process is of utmost 
-//                 importance and must be performed by skilful workers.
-//                 </p>
-
-//                 <p>
-//                 Once waste is shredded, metals, the valuable parts that make the e waste recycling a profitable industry, will be 
-//                 separated. Unlike the former sessions, this process does not require manual sorting. A giant magnet will first 
-//                 attract all the ferromagnetic materials, like iron and steel, that have high susceptibilities to magnetisation. 
-//                 Then, further mechanical processing separates other metals and alloys based on a physical law called Eddy Current, 
-//                 where paramagnetic materials, materials that are weakly attracted to magnets will be bounced away when an electric 
-//                 current is induced by an alternating magnetic field with a repulsive force, while other non-magnetic materials, 
-//                 like plastic, will simply keep going.
-//                 </p>
-
-//                 <p>
-//                 Next, the waste is further separated with water. At this stage, almost everything leftover are non-magnetic 
-//                 materials; they will go through another machine filled with water, where materials with a low relative density, 
-//                 mostly plastic, will flow, while other materials, like glass, will sink. Finally, before recycled materials are 
-//                 sold, is to check if there are any remaining valuable materials stuck to the plastic.
-//                 </p>
-
-//             </div>
-
-//             <div className='about-ewaste-paragraph'>
-//             <h1>Current Recycling Challenges</h1>
-//                 <p>Only 17.4% of documented e-waste was recycled in 2019, according to Statista. This can be partially ascribed to 
-//                 the fact that many electronic devices today are not designed to be recycled. Smartphones are becoming lighter and 
-//                 slimmer, and their batteries are no longer removable, making recycling much more difficult and labour-intensive. 
-//                 Manual sorting requires workers to be constantly exposed to toxic substances, albeit at a low level, over a long 
-//                 period, while these difficult-to-recycle electronic devices require facilities to constantly upgrade their machines 
-//                 to keep up with the changing technology, lowering the incentive for businesses to recycle e-waste that is already 
-//                 difficult to disassemble. </p>
-
-//                 <p>
-//                 Another problem the recycling industry is dealing with is that, currently, only 10 out of 60 chemical elements 
-//                 present in e-waste can be recycled through mechanical processing: gold, silver, platinum, cobalt, tin, copper, iron, 
-//                 aluminium, and lead.
-//                 </p>
-
-//                 <p>
-//                 Recycling e-waste not only prevents toxic substances from entering our bodies and into the environment, but the 
-//                 process also reduces the harmful environmental impacts created by the extraction and mining of virgin materials. 
-//                 Besides, the potential economic benefits that can be derived from this industry are enormous. The discarded e-waste 
-//                 in 2019  alone was worth more than US$57 billion. Yet, many problems still need to be conquered before the industry 
-//                 can reach its full potential, including electronic producers and manufacturers designing more recycling-friendly 
-//                 products and further research on mechanical processing in the recycling of the rest of the chemical elements.
-//                 </p>
-
-//             </div>
-//         </div>
-//     );
-// };
-
-// export default Home;
-
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import '../styles/Home.css';
+import {
+  ArrowRight,
+  Award,
+  Camera,
+  Cpu,
+  Globe2,
+  Recycle,
+  ShieldAlert,
+  Sparkles,
+} from 'lucide-react';
 import ImageScroll from '../assets/reuseComponents/ImageScroll';
+import '../styles/Home.css';
 
 const Home = () => {
-  
+  const isAuthenticated = Boolean(localStorage.getItem('token'));
+
   return (
-    <div className="home-container">
-      <motion.h2 
-        initial={{ opacity: 0, y: -50 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 1 }}
-      >
-        Welcome to E-Waste Management Platform
-      </motion.h2>
+    <div className="home-page">
+      <section className="home-hero">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <span className="home-hero-badge">
+            <Sparkles size={14} /> Smart E-Waste Detection &amp; Recycling
+          </span>
+          <h1 className="home-hero-title">Welcome to E-Waste Management Platform</h1>
+          <p className="home-hero-subtitle">
+            Snap a photo of discarded electronics, identify recyclable e-waste categories
+            with AI assistance, log pickup locations, and track your real CO₂ savings.
+          </p>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1.5 }}
-      >
-        <ImageScroll />
-      </motion.div>
+          <div className="home-hero-actions">
+            <Link to={isAuthenticated ? '/report' : '/register'} className="ew-btn ew-btn-primary">
+              {isAuthenticated ? 'Report E-Waste Now' : 'Get Started Free'}
+              <ArrowRight size={17} />
+            </Link>
+            <Link to={isAuthenticated ? '/rewards' : '/login'} className="ew-btn ew-btn-secondary">
+              {isAuthenticated ? 'View My Rewards' : 'Sign In'}
+            </Link>
+          </div>
 
-      <AnimatedSection title="About E-Waste">
-      <p>E waste recycling has all sorts of benefits in addition to the protection of human health and the environment. 
-                 Most of the materials that make up our computers and smartphones are derived from non-renewable minerals; recycling 
-                these materials can prevent the supply of consumer goods that become inevitable in our lives from being suspended 
-                 until substitutions are discovered. Although in certain cases, the non-renewable resources are not necessarily rare, 
-                 the recycling of non-renewable but common minerals still has economic benefits. </p>
-                 <p> For example, the price of lithium, a non-renewable but relatively common mineral that can almost be found everywhere, 
-                 has been booming. Lithium is widely used in multiple industries but is most known for its importance in the production 
-                 of rechargeable batteries for electric vehicles. The increased public attention on electric vehicles as a way to 
-                 decarbonise transportation saw the demand for lithium soar. Yet, the market has failed to keep up with this sudden 
-                 surge in demand, causing lithium to be in short supply – not scarcity but from the slow pace of extraction and 
-                 refinement. Recycling lithium-ion batteries will provide an additional supply of lithium to the market, allowing 
-                 businesses to produce batteries and electric vehicles that are customer-friendly as well as environmental-friendly at 
-                 a lower price.</p>
-      </AnimatedSection>
+          <div className="home-hero-stats">
+            <div className="home-stat-chip">
+              <strong>10 Classes</strong>
+              <span>Batteries, PCBs, Phones &amp; more</span>
+            </div>
+            <div className="home-stat-chip">
+              <strong>CO₂ Tracked</strong>
+              <span>Per-device impact scoring</span>
+            </div>
+            <div className="home-stat-chip">
+              <strong>Eco Badges</strong>
+              <span>Milestones for verified reports</span>
+            </div>
+          </div>
+        </motion.div>
 
-      <AnimatedSection title="How Is E-Waste Recycling Done?">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55 }}
+        >
+          <ImageScroll />
+        </motion.div>
+      </section>
 
-      <p>E-waste recycling is much more complicated than conventional waste recycling. Typically, the first step of the 
-                 recycling process is manual sorting. Once e-waste is collected and transported to the recycling facilities, workers 
-                 sort the e-waste into categories according to their types and models. Then, all electronic devices will be examined, 
-                 and of which the parts that are still functional will be extracted to be reused; they can either be sold as 
-                 individual parts or be combined to form a new phone or computer. The e-waste left behind that is not functional 
-                 will be sent to recycling processing. </p>
+      <section className="home-section">
+        <div className="home-section-header">
+          <h2>How eWasteCare Works</h2>
+          <p>Turn unused electronics into recovered resources in three simple steps.</p>
+        </div>
 
-                 <p>
-                 Here, e-waste is thrown into an enormous machine and is shredded into tiny pieces, but before that, it must first go 
-                 through a process called de-manufacturing, which refers to the action of disassembling a product into components. 
-                 This procedure is to remove all the potentially hazardous materials in electronic devices that will destroy the 
-                 machine or contaminate the environment once disposed into landfills. For example, the toner that can be found in a 
-                 photocopier is extremely flammable and explosive, and is certainly capable of blowing up the processing equipment if 
-                 it gets shredded, given that so many things can act as fuel sources, such as plastic. This process is of utmost 
-                 importance and must be performed by skilful workers.
-                 </p>
+        <div className="home-steps-grid">
+          <div className="home-step-card">
+            <div className="home-step-icon">
+              <Camera size={22} />
+            </div>
+            <h3>1. Capture &amp; Locate</h3>
+            <p>
+              Take a photo or upload images of your e-waste and auto-detect your GPS
+              coordinates or enter your pickup address manually.
+            </p>
+          </div>
+          <div className="home-step-card">
+            <div className="home-step-icon">
+              <Cpu size={22} />
+            </div>
+            <h3>2. Instant Classification</h3>
+            <p>
+              Our detection pipeline classifies items like keyboards, batteries, mobiles,
+              PCBs, televisions, and appliances with confidence scoring.
+            </p>
+          </div>
+          <div className="home-step-card">
+            <div className="home-step-icon">
+              <Award size={22} />
+            </div>
+            <h3>3. Track Impact &amp; Earn Badges</h3>
+            <p>
+              Submit reports, follow pickup status from pending to completed, and unlock
+              eco milestones based on CO₂ emissions saved.
+            </p>
+          </div>
+        </div>
+      </section>
 
-                 <p>
-                 Once waste is shredded, metals, the valuable parts that make the e waste recycling a profitable industry, will be 
-                 separated. Unlike the former sessions, this process does not require manual sorting. A giant magnet will first 
-                 attract all the ferromagnetic materials, like iron and steel, that have high susceptibilities to magnetisation. 
-                 Then, further mechanical processing separates other metals and alloys based on a physical law called Eddy Current, 
-                 where paramagnetic materials, materials that are weakly attracted to magnets will be bounced away when an electric 
-                 current is induced by an alternating magnetic field with a repulsive force, while other non-magnetic materials, 
-                 like plastic, will simply keep going.
-                 </p>
+      <section className="home-section">
+        <div className="home-articles-grid">
+          <AnimatedSection
+            title="About E-Waste"
+            icon={<Globe2 size={22} />}
+          >
+            <p>
+              E-waste recycling protects both human health and the environment. Most materials
+              inside computers and smartphones come from non-renewable minerals; recovering
+              these materials keeps essential supply chains resilient while reducing mining impact.
+            </p>
+            <p>
+              For example, lithium is widely used in rechargeable batteries for electric
+              vehicles and consumer electronics. Recycling lithium-ion batteries returns
+              valuable supply to the market and lowers manufacturing emissions.
+            </p>
+          </AnimatedSection>
 
-                 <p>
-                 Next, the waste is further separated with water. At this stage, almost everything leftover are non-magnetic 
-                 materials; they will go through another machine filled with water, where materials with a low relative density, 
-                 mostly plastic, will flow, while other materials, like glass, will sink. Finally, before recycled materials are 
-                 sold, is to check if there are any remaining valuable materials stuck to the plastic.
-                 </p>
-                 
-      </AnimatedSection>
+          <AnimatedSection
+            title="How Is E-Waste Recycling Done?"
+            icon={<Recycle size={22} />}
+          >
+            <p>
+              The process begins with manual sorting by device type and model. Functional
+              components are extracted for reuse, while non-functional electronics move into
+              de-manufacturing to safely remove hazardous items like batteries and toners.
+            </p>
+            <p>
+              Next, shredded materials undergo magnetic separation for iron and steel, Eddy
+              Current separation for non-ferrous metals, and density separation in water to
+              isolate plastics from glass before refined materials are returned to industry.
+            </p>
+          </AnimatedSection>
 
-      <AnimatedSection title="Current Recycling Challenges">
-     
-                 <p>Only 17.4% of documented e-waste was recycled in 2019, according to Statista. This can be partially ascribed to 
-                 the fact that many electronic devices today are not designed to be recycled. Smartphones are becoming lighter and 
-                 slimmer, and their batteries are no longer removable, making recycling much more difficult and labour-intensive. 
-                 Manual sorting requires workers to be constantly exposed to toxic substances, albeit at a low level, over a long 
-                 period, while these difficult-to-recycle electronic devices require facilities to constantly upgrade their machines 
-                 to keep up with the changing technology, lowering the incentive for businesses to recycle e-waste that is already 
-                 difficult to disassemble. </p>
+          <AnimatedSection
+            title="Current Recycling Challenges"
+            icon={<ShieldAlert size={22} />}
+          >
+            <p>
+              Modern electronics are built slimmer with glued batteries, making disassembly
+              more labor-intensive and exposing informal workers to toxic substances when
+              not handled in certified facilities.
+            </p>
+            <div className="home-callout-strip">
+              <div className="home-callout-box">
+                <strong>17.4%</strong>
+                <span>Documented global e-waste recycled (Statista, 2019)</span>
+              </div>
+              <div className="home-callout-box">
+                <strong>US$57B+</strong>
+                <span>Estimated raw material value in discarded e-waste</span>
+              </div>
+              <div className="home-callout-box">
+                <strong>10 / 60</strong>
+                <span>Chemical elements routinely recovered mechanically</span>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
 
-                 <p>
-                 Another problem the recycling industry is dealing with is that, currently, only 10 out of 60 chemical elements 
-                 present in e-waste can be recycled through mechanical processing: gold, silver, platinum, cobalt, tin, copper, iron, 
-                 aluminium, and lead.
-                 </p>
-
-                 <p>
-                 Recycling e-waste not only prevents toxic substances from entering our bodies and into the environment, but the 
-                 process also reduces the harmful environmental impacts created by the extraction and mining of virgin materials. 
-                 Besides, the potential economic benefits that can be derived from this industry are enormous. The discarded e-waste 
-                 in 2019  alone was worth more than US$57 billion. Yet, many problems still need to be conquered before the industry 
-                 can reach its full potential, including electronic producers and manufacturers designing more recycling-friendly 
-                 products and further research on mechanical processing in the recycling of the rest of the chemical elements.
-                 </p>
-
-      </AnimatedSection>
-
-     < Footer />
+      <Footer />
     </div>
   );
 };
 
-const AnimatedSection = ({ title, children }) => (
-    <motion.div
-      className="about-ewaste-paragraph"
-      initial={{ opacity: 0, x: 100 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 1 }}
-    >
-      <h1>{title}</h1>
-      {children}
-    </motion.div>
-  );
-  
-  const Footer = () => (
-    <motion.footer
-      className="footer"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1 }}
-    >
-      <div className="footer-content">
-        <p>&copy; {new Date().getFullYear()} E-Waste Management. All rights reserved.</p>
-        <p>Designed by Palanisamy</p>
+const AnimatedSection = ({ title, icon, children }) => (
+  <motion.article
+    className="home-article-card"
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.45 }}
+  >
+    <div className="home-article-top">
+      <div className="home-step-icon" style={{ marginBottom: 0 }}>
+        {icon}
       </div>
-    </motion.footer>
-  );
-  
+      <h2>{title}</h2>
+    </div>
+    {children}
+  </motion.article>
+);
+
+const Footer = () => (
+  <footer className="home-footer">
+    <div className="home-footer-inner">
+      <div className="home-footer-brand">
+        <strong>eWasteCare</strong>
+        <p>&copy; {new Date().getFullYear()} E-Waste Management Platform. Designed by Palanisamy.</p>
+      </div>
+      <div className="home-footer-links">
+        <Link to="/">Home</Link>
+        <Link to="/report">Report E-Waste</Link>
+        <Link to="/rewards">Rewards</Link>
+        <Link to="/profile">Profile</Link>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Home;

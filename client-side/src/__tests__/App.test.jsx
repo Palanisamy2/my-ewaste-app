@@ -9,7 +9,6 @@ import Login from "../components/Login";
 import Rewards from "../components/Rewards";
 import Profile from "../components/Profile";
 
-// vitest.setup.js or at the top of App.test.jsx
 global.IntersectionObserver = class {
   constructor() {}
   observe() {}
@@ -17,9 +16,7 @@ global.IntersectionObserver = class {
   disconnect() {}
 };
 
-
 describe("Route Components", () => {
-
   it("renders Home component", () => {
     render(
       <MemoryRouter>
@@ -56,4 +53,22 @@ describe("Route Components", () => {
     expect(screen.getByText(/May I know who you are/i)).toBeInTheDocument();
   });
 
+  it("renders Rewards component", () => {
+    render(
+      <MemoryRouter>
+        <Rewards />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/Your Rewards/i)).toBeInTheDocument();
+  });
+
+  it("renders Profile login prompt when unauthenticated", () => {
+    localStorage.clear();
+    render(
+      <MemoryRouter>
+        <Profile />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/Please log in to view your profile/i)).toBeInTheDocument();
+  });
 });

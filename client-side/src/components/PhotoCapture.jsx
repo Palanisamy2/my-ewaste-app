@@ -1,110 +1,110 @@
-// import React, { useRef, useState } from 'react';
-// import Webcam from 'react-webcam';
-// import '../styles/PhotoCapture.css';
-
-// const PhotoCapture = ({ onCapture }) => {
-//     const webcamRef = useRef(null);
-//     const [capturedImage, setCapturedImage] = useState(null);
-//     const [isCameraOpen, setIsCameraOpen] = useState(false); // State to control camera visibility
-
-//     const capture = () => {
-//         const imageSrc = webcamRef.current.getScreenshot();
-//         setCapturedImage(imageSrc);
-//         onCapture(imageSrc); // Pass the captured image to the parent component
-//         setIsCameraOpen(false); // Close the camera after capturing
-//     };
-
-//     return (
-//         <div className='PhotoCapture-container'>
-//             {isCameraOpen ? (
-//                 <>
-//                     <Webcam
-//                         audio={false}
-//                         ref={webcamRef}
-//                         screenshotFormat="image/jpeg"
-//                         // width={550}
-//                         className='Webcam-container'
-//                     />
-//                     <div className='Webcam-overlay'>
-//                         <button className='Webcam-overlay-btn' onClick={capture}>Capture Photo</button>
-//                         <button className='Webcam-overlay-btn' onClick={() => setIsCameraOpen(false)}>Close Camera</button>
-//                     </div>
-//                     {capturedImage && (
-//                         <div>
-//                             <h2>Captured Image:</h2>
-//                             <img src={capturedImage} alt="Captured" />
-//                         </div>
-//                     )}
-//                 </>
-//             ) : (
-//                 <button onClick={() => setIsCameraOpen(true)}>Open Camera</button>
-//             )}
-//         </div>
-//     );
-// };
-
-// export default PhotoCapture;
-
-
-import React, { useRef, useState } from "react";
-import "../styles/PhotoCapture.css"; // Import your CSS file for styling
+import React, { useEffect, useRef, useState } from "react";
+import { Camera, CameraOff, Aperture, Upload } from "lucide-react";
+import "../styles/PhotoCapture.css";
 
 const PhotoCapture = ({ onCapture }) => {
-    const videoRef = useRef(null);
-    const canvasRef = useRef(null);
-    const [capturedImage, setCapturedImage] = useState(null);
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
+  const streamRef = useRef(null);
+  const [cameraActive, setCameraActive] = useState(false);
+  const [cameraError, setCameraError] = useState("");
 
-    // Start webcam
-    const startCamera = async () => {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-            videoRef.current.srcObject = stream;
-        } catch (error) {
-            console.error("Error accessing webcam:", error);
-        }
-    };
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setCameraActive(false);
+  };
 
-    // Capture image from webcam
-    const capturePhoto = () => {
-        const canvas = canvasRef.current;
-        const video = videoRef.current;
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  useEffect(() => {
+    return () => stopCamera();
+  }, []);
 
-        // Convert to Blob
-        canvas.toBlob((blob) => {
-            if (blob) {
-                const imageUrl = URL.createObjectURL(blob);
-                setCapturedImage(imageUrl);
-                onCapture(blob); // Pass Blob to parent
-            }
-        }, "image/jpeg");
-    };
+  const startCamera = async () => {
+    setCameraError("");
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError("Camera access is not supported in this browser.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setCameraActive(true);
+    } catch (error) {
+      console.error("Error accessing webcam:", error);
+      setCameraError("Could not access webcam. You can still upload an image file below.");
+    }
+  };
 
-    // Handle file upload
-    const handleFileUpload = (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const imageUrl = URL.createObjectURL(file);
-            setCapturedImage(imageUrl);
-            onCapture(file); // Pass file (Blob) to parent
-        }
-    };
+  const capturePhoto = () => {
+    const canvas = canvasRef.current;
+    const video = videoRef.current;
+    if (!video || !video.videoWidth) return;
 
-    return (
-        <div>
-            <video ref={videoRef} autoPlay playsInline width="700" height="200"></video>
-            <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
-           
-            <button  className="start-camera" onClick={startCamera}>Start Camera</button>
-            <button onClick={capturePhoto} className="capture-camera">Capture Photo</button>
-         
-            <input type="file" accept="image/*" onChange={handleFileUpload} />
-            {capturedImage && <img src={capturedImage} alt="Captured" width={100} />}
-        </div>
-    );
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    canvas.toBlob((blob) => {
+      if (blob) {
+        onCapture(blob);
+      }
+    }, "image/jpeg");
+  };
+
+  const handleFileUpload = (event) => {
+    const files = Array.from(event.target.files || []);
+    files.forEach((file) => onCapture(file));
+    event.target.value = "";
+  };
+
+  return (
+    <div className="photo-studio">
+      <div className="photo-video-frame">
+        <video ref={videoRef} autoPlay playsInline muted />
+        {!cameraActive && (
+          <div className="photo-video-placeholder">
+            <Camera size={28} />
+            <span>Camera is off — start camera or upload an image</span>
+          </div>
+        )}
+      </div>
+      <canvas ref={canvasRef} style={{ display: "none" }} />
+
+      {cameraError && <div className="ew-alert-error">{cameraError}</div>}
+
+      <div className="photo-controls">
+        {!cameraActive ? (
+          <button type="button" className="ew-btn ew-btn-secondary" onClick={startCamera}>
+            <Camera size={16} /> Start Camera
+          </button>
+        ) : (
+          <>
+            <button type="button" className="ew-btn ew-btn-primary" onClick={capturePhoto}>
+              <Aperture size={16} /> Capture Photo
+            </button>
+            <button type="button" className="ew-btn ew-btn-secondary" onClick={stopCamera}>
+              <CameraOff size={16} /> Stop Camera
+            </button>
+          </>
+        )}
+
+        <label className="photo-upload-dropzone" style={{ flex: 1 }}>
+          <Upload size={16} />
+          <span>Upload Image(s)</span>
+          <input type="file" accept="image/*" multiple onChange={handleFileUpload} />
+        </label>
+      </div>
+    </div>
+  );
 };
 
 export default PhotoCapture;

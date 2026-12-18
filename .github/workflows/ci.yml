@@ -1,4 +1,4 @@
-name: PERN Stack CI/CD
+name: eWasteCare CI
 
 on:
   push:
@@ -8,47 +8,51 @@ on:
 
 jobs:
   backend:
-    name: Backend CI
+    name: Backend CI (FastAPI)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "18"
+          python-version: "3.12"
 
       - name: Install backend dependencies
         working-directory: ./server/ewaste-reporting
-        run: npm install
+        run: pip install -r requirements.txt
+
+      - name: Lint backend with ruff
+        working-directory: ./server/ewaste-reporting
+        run: ruff check app tests alembic
 
       - name: Run backend tests
         working-directory: ./server/ewaste-reporting
-        run: npm test
+        run: pytest -v
 
   frontend:
-    name: Frontend CI
+    name: Frontend CI (React + Vite)
     runs-on: ubuntu-latest
-    needs: backend # Run after backend succeeds
+    needs: backend
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
 
       - name: Install frontend dependencies
         working-directory: ./client-side
-        run: npm install
+        run: npm ci
 
       - name: Run frontend tests
         working-directory: ./client-side
-        run: npm test
+        run: npx vitest run
 
       - name: Build frontend
         working-directory: ./client-side

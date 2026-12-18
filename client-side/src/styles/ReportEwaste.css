@@ -1,79 +1,161 @@
-.Report-container {
-    display: flex;
-    flex-direction: column;
-    height: max-content;   
+.report-page {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.1), transparent 35%),
+    var(--ew-bg);
 }
 
-.Report-background {
-    background: url("../assets/images/recyle-loso-with-green.jpg") no-repeat center center fixed;
-    width: 100%;
-    height: max-content;
-    background-size: cover;
+.report-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
-.Report-form-container {
-    width: 50%;
-    height: max-content;
-    padding: 20px;
-    margin: 10px auto;
-    background-color: #d3e9cf;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    opacity: 0.9;
+.report-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
 }
 
-.Report-form-container:focus-within {
-    background: #fff;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    opacity: 1 !important;
-    transition: all 0.6s ease-in-out;
+.report-header p {
+  margin: 0;
+  color: var(--ew-ink-muted);
 }
 
-.Report-form-container textarea{
-    width: 90%;
-    height: 100px;
-    margin: 10px auto;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-.Report-address-inputs  {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 90%;
-    margin: 10px 10px;
+.report-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 1.5rem;
+  align-items: start;
 }
 
-.Report-location {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 90%;
-    margin: 10px 10px;
+.report-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
 }
 
-.Report-address-inputs input {
-    width: 70%;
-    height: 30px;
-    /* margin: 10px auto !important; */
-    padding: 5px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+.report-location-box {
+  background: var(--ew-primary-soft);
+  border: 1px solid var(--ew-primary-border);
+  border-radius: var(--ew-radius-md);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
 }
 
-.report-btns {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.report-location-box p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+  color: var(--ew-ink);
 }
 
-.report-submit-btn {
-    margin: 10px auto;
+.report-coords {
+  font-size: 0.8rem !important;
+  color: var(--ew-ink-muted) !important;
 }
 
-.Report-form-container .report-submit-btn , .Report-form-container .report-analyze-btn  {
-    
-    margin: 4px 300px;
-    
+.report-address-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.report-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.report-thumb {
+  position: relative;
+  border-radius: var(--ew-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--ew-border);
+  aspect-ratio: 1 / 1;
+}
+
+.report-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.report-thumb-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-thumb-remove:hover {
+  background: var(--ew-danger);
+}
+
+.report-results-card {
+  margin-top: 1.5rem;
+}
+
+.report-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.report-result-item {
+  border-radius: var(--ew-radius-md);
+  padding: 1rem;
+  border: 1px solid var(--ew-border);
+  background: #ffffff;
+}
+
+.report-result-item.is-ewaste {
+  background: var(--ew-primary-soft);
+  border-color: var(--ew-primary-border);
+}
+
+.report-result-item.non-ewaste {
+  background: var(--ew-danger-soft);
+  border-color: #fecaca;
+}
+
+.report-confidence-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+  margin: 0.45rem 0 0.65rem;
+}
+
+.report-confidence-fill {
+  height: 100%;
+  background: var(--ew-primary);
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .report-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .report-address-grid {
+    grid-template-columns: 1fr;
+  }
 }
